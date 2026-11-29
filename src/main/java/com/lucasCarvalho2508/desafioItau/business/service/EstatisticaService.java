@@ -24,6 +24,14 @@ public class EstatisticaService {
                 .mapToDouble(TransacaoRequestDTO::valor)
                 .summaryStatistics();
 
+        log.info("Estatísticas calculadas: count={}, sum={}, avg={}, min={}, max={} pelo intervalo de busca de {} segundos",
+                estatisticas.getCount(),
+                estatisticas.getSum(),
+                estatisticas.getAverage(),
+                estatisticas.getMin(),
+                estatisticas.getMax(),
+                intervaloBusca);
+
         return new EstatisticaDTO(
                 estatisticas.getCount() > 0 ? (int) estatisticas.getCount() : 0,
                 estatisticas.getCount() > 0 ? estatisticas.getSum() : 0.0,

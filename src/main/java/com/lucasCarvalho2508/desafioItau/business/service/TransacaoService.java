@@ -30,17 +30,24 @@ public class TransacaoService {
             throw new UnprocessebleEntity("Valor da transação não pode ser menor que zero");
         }
 
+        log.info("Transação salva com sucesso: valor={}, dataHora={}", transacaoRequestDTO.valor(), transacaoRequestDTO.dataHora());
         transacoes.add(transacaoRequestDTO);
     }
 
     public void limparTransacoes() {
         log.info("Iniciando o processo de limpeza das transações");
         transacoes.clear();
+        log.info("Transações limpas com sucesso");
     }
 
     public List<TransacaoRequestDTO> buscarTransacoes(Integer intervaloBusca) {
 
+        log.info("Buscando transações no intervalo de {} segundos", intervaloBusca);
         OffsetDateTime dataHora = OffsetDateTime.now().minusSeconds(intervaloBusca);
+
+        log.info("Transações encontradas: {}", transacoes.stream()
+                .filter(transacao -> transacao.dataHora().isAfter(dataHora))
+                .count());
         return transacoes.stream()
                 .filter(transacao -> transacao.dataHora().isAfter(dataHora))
                 .toList();
